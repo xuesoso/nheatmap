@@ -5,7 +5,7 @@ nheatmap Package Changes Log
 
 Release Summary:
 
-0.2.0, unreleased
+0.2.0, December 22, 2026
     Dependencies reduced to numpy and matplotlib (pandas and anndata are optional, scipy is no longer used). New features: cutting of the heatmap, bottom / right panels (including bar, line and scatter plots), highlighting of rows / columns, AnnData support and explicit, predictable sizes for every element (the figure is sized to its contents by default). Several bug fixes and large speed-ups for big matrices.
 
 0.1.4, August 26, 2020
@@ -24,7 +24,7 @@ Details of each release follow, from most recent to oldest.
 
 -------------------------------------------------------------------------------------
 
-0.2.0, unreleased
+0.2.0, December 22, 2026
 
     Dependencies
     - Only numpy (>= 1.17) and matplotlib (>= 3.1) are required; python >= 3.8.
@@ -50,6 +50,8 @@ Details of each release follow, from most recent to oldest.
     - AnnData support: pass an AnnData object as data, or use
       nheatmap.from_anndata(adata, var_names, obs_keys, var_keys, layer,
       use_raw, groupby).
+      Files opened with backed='r' work too, and requesting a gene name that
+      is not unique is an error.
     - NumPy input with row_labels / col_labels; annotations as dicts of arrays.
     - Explicit sizes in inches for every element: heatmap_size or cell_size,
       track_size / panel_size (a number or a {key: size} dict),

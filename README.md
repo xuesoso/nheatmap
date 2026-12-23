@@ -1,9 +1,9 @@
-![Logo](logo.png)
+![Logo](https://raw.githubusercontent.com/xuesoso/nheatmap/main/logo.png)
 
 # nheatmap
 Inspired by pheatmap in R, this plotting tool aims to enable multi-level heatmap with the option to perform hierarchical clustering. The goal is to develop a python plotting package that is both intuitive in usage and extensive in plotting configuration.
 
-![Example](./examples/example1.png)
+![Example](https://raw.githubusercontent.com/xuesoso/nheatmap/main/examples/example1.png)
 
 ## Features
 - Hierarchical clustering of rows and columns with dendrograms (single, complete, average, weighted, centroid, median and ward linkage; euclidean, correlation, cosine and other metrics; optional optimal leaf ordering). Implemented in pure NumPy, with scipy-compatible linkage matrices.
@@ -14,7 +14,7 @@ Inspired by pheatmap in R, this plotting tool aims to enable multi-level heatmap
 - Predictable sizes: every element (heatmap or cell, tracks, dendrograms, colorbars, spacing) is set in inches and the figure is sized to fit them.
 - Accepts pandas DataFrames, NumPy arrays and AnnData objects.
 
-![Example](./examples/example2.png)
+![Example](https://raw.githubusercontent.com/xuesoso/nheatmap/main/examples/example2.png)
 
 ## Requirements
 - `python >= 3.8`
@@ -92,7 +92,7 @@ print(g.describe_layout())                  # size and position of every element
 - `figsize=(w, h), fit='scale'` scales the whole layout, fonts included, to fit the figure.
 - `run(save=...)` writes a file of exactly `g.layout['figsize']` inches (`tight=True` crops it instead).
 
-- [Check here](https://github.com/xuesoso/nheatmap/blob/master/tutorial.ipynb) for a tutorial on usage. The same tutorial is available as a script, `tutorial.py`, which saves every figure to `./tutorial_figures` (`python tutorial.py [output_dir]`).
+- [Check here](https://github.com/xuesoso/nheatmap/blob/main/tutorial.ipynb) for a tutorial on usage. The same tutorial is available as a script, `tutorial.py`, which saves every figure to `./tutorial_figures` (`python tutorial.py [output_dir]`).
 
 ## Testing
 ```bash

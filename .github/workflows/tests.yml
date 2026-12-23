@@ -4,6 +4,7 @@ on:
   push:
     branches: [main, master]
   pull_request:
+  workflow_call:  # publish.yml runs the tests before a release
 
 permissions:
   contents: read
@@ -11,14 +12,14 @@ permissions:
 jobs:
   latest:
     # The newest dependencies available for each Python version.
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # newer images have no Python 3.8 / 3.9
     strategy:
       fail-fast: false
       matrix:
         python: ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install . pytest pandas scipy anndata
@@ -27,7 +28,7 @@ jobs:
   core:
     # Only the required dependencies, at the oldest supported and the
     # newest versions. The optional tests are skipped.
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # newer images have no Python 3.8 / 3.9
     strategy:
       fail-fast: false
       matrix:
@@ -37,8 +38,8 @@ jobs:
           - python: "3.13"
             pins: "numpy matplotlib"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install . pytest ${{ matrix.pins }}
