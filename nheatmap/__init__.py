@@ -1,5 +1,11 @@
 name = "nheatmap"
-from .plot import nheatmap as nhm
+__version__ = "0.2.0"
 
-__version__ = "0.1.4"
+from .plot import nheatmap, MidpointNormalize, MathTextSciFormatter
+from . import cluster, scripts
+
+nhm = nheatmap
 nhm.__version__ = __version__
+
+__all__ = ['nhm', 'nheatmap', 'cluster', 'scripts', 'MidpointNormalize',
+           'MathTextSciFormatter', '__version__']

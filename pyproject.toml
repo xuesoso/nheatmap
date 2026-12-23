@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nheatmap"
+dynamic = ["version"]
+description = "A painless and customizable tool to generate heatmap with hierarchical clustering results and additional data bars."
+readme = "README.md"
+requires-python = ">=3.8"
+license-files = ["LICENSE"]
+authors = [{ name = "YSX", email = "xuesoso@gmail.com" }]
+keywords = ["heatmap", "hierarchical clustering", "neat heatmap", "pheatmap", "clustermap"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+    "numpy>=1.17",
+    "matplotlib>=3.1",
+]
+
+[project.optional-dependencies]
+pandas = ["pandas"]
+anndata = ["anndata"]
+
+[project.urls]
+Homepage = "https://github.com/xuesoso/nheatmap"
+
+[dependency-groups]
+# Installed by `uv sync` by default: test suite, including the optional tests.
+dev = [
+    "pytest",
+    "pandas",
+    "scipy",
+    "anndata",
+]
+# `uv sync --group notebook`: run tutorial.ipynb with this environment's kernel.
+notebook = [
+    "ipykernel",
+]
+
+[tool.hatch.version]
+path = "nheatmap/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["nheatmap"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "nheatmap/",
+    "tests/",
+    "README.md",
+    "CHANGES.txt",
+    "LICENSE",
+    "tutorial.py",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

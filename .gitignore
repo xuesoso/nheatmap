@@ -72,8 +72,7 @@ target/
 # Jupyter Notebook
 .ipynb_checkpoints
 
-# pyenv
-.python-version
+# pyenv / uv: .python-version is tracked (it pins the uv dev environment)
 
 # celery beat schedule file
 celerybeat-schedule
@@ -105,3 +104,6 @@ venv.bak/
 
 # sample single-cell data
 .singleCell_data/
+
+# tutorial.py output
+tutorial_figures/
